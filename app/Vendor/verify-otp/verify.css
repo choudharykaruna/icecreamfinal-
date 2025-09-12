@@ -1,0 +1,66 @@
+.otp-form {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 2rem;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.otp-form h2 {
+    margin-bottom: 1rem;
+    font-size: 20px;
+    color: #333;
+    word-wrap: break-word;
+}
+
+.otp-form p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 1rem;
+    word-wrap: break-word;
+}
+
+.otp-form input {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.otp-form button {
+    padding: 0.7rem 2rem;
+    background-color: #0070f3;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.otp-form button:hover {
+    background-color: #005ec2;
+}
+
+@media (max-width: 500px) {
+    .otp-form {
+        margin: 20px;
+        padding: 1.5rem;
+    }
+
+    .otp-form h2 {
+        font-size: 18px;
+    }
+
+    .otp-form input {
+        font-size: 15px;
+    }
+
+    .otp-form button {
+        width: 100%;
+    }
+}

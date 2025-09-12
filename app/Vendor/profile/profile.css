@@ -1,0 +1,110 @@
+/* Global Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Body Styling */
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #fffbea;
+    color: #333;
+}
+
+/* Navbar */
+.profile-navbar {
+    background-color: #f3c40f;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+}
+
+.profile-navbar a {
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.profile-navbar h5 {
+    margin: 0;
+    font-weight: 700;
+}
+
+/* Profile Page Wrapper */
+.profile-page {
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    background-color: #fffbea;
+}
+
+/* Card Styling */
+.profile-card {
+    background-color: #eee7cc;
+    border-radius: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Form Inputs */
+.profile-card .form-control {
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ccc;
+    font-size: 0.95rem;
+}
+
+/* Buttons */
+.profile-card .btn {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+}
+
+/* Specific Button Colors */
+.profile-card .btn-warning {
+    background-color: #f3c40f;
+    border: none;
+    color: #000;
+}
+
+.profile-card .btn-danger {
+    background-color: #dc3545;
+    border: none;
+    color: #fff;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 576px) {
+    .profile-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .profile-card .form-control {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.9rem;
+    }
+
+    .profile-card .btn {
+        font-size: 0.95rem;
+        padding: 0.65rem;
+    }
+
+    .profile-navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+
+.profile-navbar {
+    background-color: #f3c40f;
+    color: #000;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}

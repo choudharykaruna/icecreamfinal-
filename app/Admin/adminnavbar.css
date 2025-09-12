@@ -1,0 +1,60 @@
+.admin-topbar {
+    background-color: #f8f3df;
+    /* Cream background */
+    height: 60px;
+    z-index: 1030;
+    position: sticky;
+    top: 0;
+}
+
+.hamburger {
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100vh;
+    background-color: #f0ebd8;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+    z-index: 1040;
+    transition: left 0.3s ease;
+}
+
+.admin-sidebar.open {
+    left: 0;
+}
+
+.admin-sidebar ul li {
+    padding: 10px 0;
+    font-size: 16px;
+}
+
+.admin-sidebar ul li a {
+    color: #222;
+    text-decoration: none;
+    display: block;
+}
+
+.admin-sidebar ul li a:hover {
+    color: #c59d5f;
+}
+
+.close-btn {
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    z-index: 1035;
+    background-color: rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,29 @@
+.admin-login-bg {
+    background-color: #fefbea;
+    padding: 20px;
+}
+
+.admin-login-card {
+    background-color: #fff5cc;
+    max-width: 400px;
+    width: 100%;
+}
+
+.btn-kulfi-yellow {
+    background-color: #f3c40f !important;
+    color: #000 !important;
+    border: none;
+}
+
+.btn-kulfi-yellow:hover {
+    background-color: #e5b700 !important;
+}
+
+.text-purple {
+    color: #6b22a1;
+    text-decoration: none;
+}
+
+.text-purple:hover {
+    text-decoration: underline;
+}

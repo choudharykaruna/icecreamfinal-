@@ -1,0 +1,53 @@
+.login-bg {
+    background: #fffbe9;
+    font-family: 'Bebas Neue', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.login-title {
+    font-size: 2.5rem;
+    text-align: center;
+    color: #d2691e;
+    margin-bottom: 1rem;
+}
+
+.login-input {
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1.1rem;
+}
+
+.login-btn-yellow {
+    background: #f5a623;
+    color: white;
+    border: none;
+    padding: 0.8rem;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    width: 100%;
+}
+
+.login-btn-green {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 0.8rem;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    width: 100%;
+}

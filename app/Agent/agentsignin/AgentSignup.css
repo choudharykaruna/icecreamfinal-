@@ -1,0 +1,79 @@
+body {
+    background-color: #fdfbea;
+    font-family: Arial, sans-serif;
+}
+
+.signup-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.signup-card {
+    background: #fff5cc;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    width: 360px;
+    text-align: center;
+}
+
+.signup-card h2 {
+    margin-bottom: 25px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+}
+
+.signup-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.signup-card input {
+    padding: 12px;
+    border: 1px solid #d4a017;
+    border-radius: 25px;
+    outline: none;
+    font-size: 14px;
+}
+
+.signup-card input:focus {
+    border-color: #c99700;
+    box-shadow: 0 0 5px rgba(201, 151, 0, 0.4);
+}
+
+.signup-card button {
+    background: goldenrod;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.signup-card button:hover {
+    background: #b8860b;
+}
+
+.signup-links {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: left;
+}
+
+.signup-links a {
+    display: block;
+    margin-top: 6px;
+    color: #0077cc;
+    text-decoration: none;
+}
+
+.signup-links a:hover {
+    text-decoration: underline;
+}

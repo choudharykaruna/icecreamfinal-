@@ -1,0 +1,604 @@
+/* Hero title font size */
+
+.hero{
+    background-color: #ede8d5;
+}
+.hero-title {
+    font-size: 5rem;
+}
+
+.hero-card {
+    background-color: rgba(128, 128, 128, 0.7);
+    padding: 60px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Adjustments */
+@media screen and (max-width: 768px) {
+    .hero-section {
+        min-height: 60vh !important;
+    }
+
+    .hero-card {
+        padding: 30px;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .hero-section {
+        min-height: 50vh !important;
+    }
+
+    .hero-card {
+        padding: 20px;
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+    }
+}
+
+/* Base Section Styles */
+.bestsellers-section {
+    background-color: #fcf9ec;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+/* Heading */
+.bestsellers-heading {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #2e2100;
+    margin-bottom: 3rem;
+    letter-spacing: 1px;
+}
+
+/* Card Grid */
+.bestsellers-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+/* Individual Card */
+.kulfi-card {
+    background-color: #f5efdf;
+    border-radius: 1rem;
+    padding: 2rem 1rem;
+    width: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 12px 18px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.kulfi-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Kulfi Image */
+.kulfi-img {
+    width: 150px;
+    height: auto;
+    margin-bottom: 1.5rem;
+    object-fit: contain;
+}
+
+/* Product Name */
+.kulfi-name {
+    text-transform: capitalize;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: #3b3b3b;
+}
+
+/* Footer with Price + Button */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Price */
+.kulfi-price {
+    font-weight: bold;
+    color: #1c1503;
+}
+
+/* Cart Button */
+.icon-btn {
+    background-color: #f7c600;
+    border: none;
+    border-radius: 50%;
+    padding: 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.icon-btn:hover {
+    background-color: #e6b800;
+}
+
+/* ========== RESPONSIVE ========== */
+
+/* Tablets (≤ 768px) */
+@media (max-width: 768px) {
+    .bestsellers-grid {
+        justify-content: center;
+        gap: 1.5rem;
+    }
+
+    .kulfi-card {
+        width: 200px;
+        padding: 1.5rem 1rem;
+    }
+
+    .kulfi-img {
+        width: 130px;
+    }
+
+    .bestsellers-heading {
+        font-size: 2rem;
+    }
+}
+
+/* Mobile (≤ 480px) */
+@media (max-width: 480px) {
+    .kulfi-card {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+
+    .kulfi-img {
+        width: 120px;
+    }
+
+    .bestsellers-section {
+        padding: 3rem 1rem;
+    }
+
+    .bestsellers-heading {
+        font-size: 1.75rem;
+    }
+}
+
+.healthy-section {
+  background-color: #fdf7e5;
+  
+}
+
+.healthy-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.healthy-left {
+  position: relative;
+  flex: 1 1 40%;
+  min-width: 280px;
+  height: 400px;
+}
+
+.kulfi-float {
+  position: absolute;
+  bottom: 40px;
+  left: 30px;
+  width: 300px;
+  transform: rotate(-25deg);
+  z-index: 2;
+}
+
+.milk-splash {
+  position: absolute;
+  bottom: 0;
+  left: 30px;
+  width: 100%;
+  max-width: 450px;
+  z-index: 1;
+}
+
+.healthy-right {
+  flex: 1 1 55%;
+  padding-left: 2rem;
+  position: relative;
+  text-align: left;
+  min-width: 300px;
+}
+
+.healthy-right h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #2e2100;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+}
+
+.healthy-right p {
+  font-size: 1rem;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.cta-btn {
+  background-color: #f7c600;
+  color: #000;
+  border: none;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #e6b300;
+}
+
+.plate-image {
+  position: absolute;
+  bottom: -20px;
+  right: 40px;
+  width: 230px;
+  z-index: 1;
+}
+
+/* ====== Responsive Design ====== */
+@media (max-width: 768px) {
+  .healthy-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .healthy-right {
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .plate-image {
+    position: static;
+    margin-top: 1.5rem;
+  }
+
+  .kulfi-float {
+    left: 80%;
+    transform: translateX(-50%) rotate(-25deg);
+    display: none;
+  }
+
+  .milk-splash {
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 300px;
+    display: none;
+  }
+}
+
+
+.kulfi-banner {
+    background-color: #2e230a;
+    border-radius: 20px;
+    overflow: hidden;
+    width: 90%;
+    margin: 0 auto;
+}
+
+.kulfi-banner-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+    gap: 2rem;
+}
+
+.kulfi-image-left img.kulfi-bowl {
+    width: 200px;
+    height: auto;
+}
+
+.kulfi-text {
+    flex-grow: 1;
+}
+
+.kulfi-btn {
+    background-color: #f1c40f;
+    color: #000;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.milk-splash1 {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 300px;
+    height: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .kulfi-banner-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .kulfi-image-left {
+        text-align: center;
+    }
+
+    .milk-splash1 {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        margin-top: 20px;
+    }
+
+        /* Reduce top-bottom padding on mobile screens */
+        @media (max-width: 768px) {
+            .kulfi-banner-content {
+                padding-top: 1rem !important;
+                /* Reduced from py-5 */
+                padding-bottom: 0 !important;
+            }
+        }
+}
+
+
+
+.kulfi-commitment-section {
+    background: url("/images/leafs.png") no-repeat center center;
+    background-size: cover;
+    background-color: #fffbe9;
+    position: relative;
+    overflow: hidden;
+}
+
+.kulfi-sticks img {
+    width: 300px;
+    /* Or any size you prefer */
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.kulfi-heading {
+    color: #2e230a;
+    font-family: 'Anton', sans-serif;
+    line-height: 1.2;
+}
+
+.kulfi-description {
+    max-width: 750px;
+    font-size: 0.95rem;
+    color: #2e230a;
+    font-family: 'Poppins', sans-serif;
+}
+
+.kulfi-btn {
+    background-color: #ffc107;
+    border: none;
+    font-size: 1rem;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+    .kulfi-heading {
+        font-size: 1.5rem !important;
+    }
+
+    .kulfi-description {
+        font-size: 0.85rem;
+        padding: 0 15px;
+    }
+
+    .kulfi-sticks img {
+        width: 80%;
+    }
+}
+
+
+.contact-section {
+    background-color: #f1ebd6;
+    /* light cream as in image */
+}
+
+.contact-section h2 {
+    color: #2e230a;
+    /* bold dark brown */
+}
+
+.send-btn {
+    background-color: #f4c40d;
+    color: #000;
+    border: none;
+    padding: 10px 0;
+    border-radius: 25px;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.send-btn:hover {
+    background-color: #e0b20c;
+    color: #000;
+}
+
+.contact-section .form-control {
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.contact-section i {
+    color: #2e230a;
+}
+
+@media (max-width: 768px) {
+    .contact-section {
+        text-align: center;
+    }
+
+    .contact-section .row {
+        flex-direction: column;
+    }
+}
+
+
+
+.hero {
+    min-height: 100vh;
+    background-image: url(/images/almonds.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100% !important;
+    padding-top: 2rem !important;
+    position: relative;
+}
+
+@media (max-width: 768px) {
+    .category-sticky-wrapper {
+        display: block !important;
+        gap: 1rem !important;
+        max-width: 1200px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 100%;
+        background-size: contain;
+        padding: 20px 0;
+    }
+
+    .hero-centre-image {
+        width: 60vw;
+        left: 30%;
+        top: 30%;
+    }
+
+    .healthy-section .container {
+        align-items: flex-end;
+        flex-direction: column;
+    }
+
+    .hero-centre-image img {
+        transform: scale(1.2);
+    }
+
+    h1 {
+        font-size: 10vw !important;
+        letter-spacing: 0.5rem !important;
+    }
+
+    h2 {
+        font-size: 8vw !important;
+        letter-spacing: 0.3rem !important;
+    }
+}
+
+.inner-hero {
+    background: #ccc;
+    width: 100%;
+    border-radius: 3rem;
+    justify-content: center;
+    padding: 3rem 2rem;
+    position: relative;
+    isolation: isolate;
+
+}
+
+h1 {
+    font-size: 14vw;
+    letter-spacing: 1rem;
+    text-transform: uppercase;
+    color: #342b0c;
+    font-family: "Bebas Neue", serif;
+
+}
+
+.hero-centre-image {   
+    left: 41%;
+    top: 50%;
+    width: 35vw;
+    rotate: 30deg;
+    z-index: 2;
+    position: absolute;
+    width: 300px;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+
+}
+
+.hero-centre-image img {
+    transform: scale(1.8);
+    /* 1.5 times bigger */
+    width: 100%;
+    display: block;
+}
+
+.hero-right-image,
+.hero-left-image {
+    position: absolute;
+    width: 12vw;
+    top: 0%;
+}
+
+.hero-right-image {
+    right: 0%;
+    z-index: -1;
+}
+
+.hero-left-image {
+    left: -6%;
+
+}
+
+h2 {
+    font-size: 5vw;
+    letter-spacing: .5rem;
+    text-transform: uppercase;
+    color: var(--text-color);
+    font-family: "Bebas Neue", serif;
+
+}
+
+
+/* styles.css or a relevant file */
+.desktop-only {
+    visibility: visible;
+}
+
+@media (min-width: 768px) {
+    .desktop-only {
+        visibility: hidden;
+    }
+}
+
+.hero-centre-image {
+    display: block;
+}
+
+@media (max-width: 767px) {
+    .hero-centre-image {
+        display: none;
+    }
+}

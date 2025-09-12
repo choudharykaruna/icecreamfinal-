@@ -1,0 +1,129 @@
+/* Outer full-width background container */
+.about-container {
+    width: 100%;
+    padding: 2rem 0;
+    background-color: #fffbea;
+}
+
+/* Centered content box */
+.about-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    font-family: "Poppins", sans-serif;
+    color: #333;
+    line-height: 1.8;
+    box-sizing: border-box;
+}
+
+.tagline {
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #a07400;
+    font-size: 1.1rem;
+}
+
+section {
+    margin-bottom: 2.5rem;
+}
+
+section h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    color: #5c3900;
+}
+
+ul {
+    padding-left: 1.5rem;
+}
+
+ul li {
+    margin-bottom: 0.5rem;
+}
+
+.team-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.team-card {
+    background-color: white;
+    padding: 1rem;
+    border-radius: 12px;
+    text-align: center;
+    width: 180px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+}
+
+.team-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 0.8rem;
+}
+
+.team-card h6 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.team-card p {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.social-links {
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.social-links a {
+    margin: 0 8px;
+    color: #de6e00;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive for mobile */
+@media (max-width: 768px) {
+    .about-content {
+        padding: 0 1rem;
+    }
+
+    .tagline {
+        font-size: 0.95rem;
+        padding: 0 1rem;
+    }
+
+    section h4 {
+        font-size: 1.05rem;
+    }
+
+    .team-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .team-card {
+        width: 90%;
+        max-width: 300px;
+    }
+
+    .social-links {
+        font-size: 0.9rem;
+    }
+}

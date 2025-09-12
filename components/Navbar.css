@@ -1,0 +1,139 @@
+.kulfi-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background-color: #fffbe9;
+    border-bottom: 1px solid #ccc;
+    position: relative;
+}
+
+/* Logo */
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3d2b1f;
+}
+
+/* Menu toggle icon */
+.menu-icon {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+    color: #3d2b1f;
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    
+    z-index: 1000;
+}
+
+/* Navigation links */
+.nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    
+}
+
+.nav-links li {
+    cursor: pointer;
+    transition: color 0.3s;
+    
+}
+
+.nav-links li:hover {
+    color: #a0522d;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.logo a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Right side links */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.auth-links span {
+    cursor: pointer;
+    font-weight: 500;
+    
+}
+
+.auth-links a{
+    text-decoration: none;
+    color: inherit;
+}
+
+.separator {
+    padding: 0 6px;
+    color: #aaa;
+}
+
+.cart-icon {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+    .menu-icon {
+        display: block;
+    }
+
+    .kulfi-navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links,
+    .nav-right {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, opacity 0.3s ease;
+        flex-direction: column;
+        width: 100%;
+        background-color: #fffbe9;
+        padding: 0;
+        margin-top: 10px;
+    }
+
+    .nav-links.active,
+    .nav-right.active {
+        max-height: 500px;
+        /* Adjust if needed */
+        opacity: 1;
+        padding: 12px 0;
+    }
+
+    .nav-links li {
+        padding: 10px 0;
+        border-bottom: 1px solid #ddd;
+        width: 100%;
+        text-align: center;
+    }
+
+    .auth-links {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        gap: 10px;
+        padding: 10px 0;
+        
+    }
+
+    .cart-icon {
+        margin: 0 auto;
+    }
+}

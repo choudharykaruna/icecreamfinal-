@@ -1,0 +1,84 @@
+.signup-bg {
+    background: #fff9e6;
+    font-family: 'Bebas Neue', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.signup-card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.signup-title {
+    font-size: 2.5rem;
+    text-align: center;
+    color: #d2691e;
+    margin-bottom: 1rem;
+}
+
+.signup-input {
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1.1rem;
+    text-transform: none;
+}
+
+.signup-btn-yellow {
+    background: #f5a623;
+    color: white;
+    border: none;
+    padding: 0.8rem;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    width: 100%;
+}
+
+.signup-btn-green {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 0.8rem;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    width: 100%;
+}
+
+/* Link container styling */
+.signup-card .links {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Individual link style */
+.signup-card .links a {
+    text-decoration: none;
+    color: #007bff;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+/* Hover effect */
+.signup-card .links a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Responsive tweaks */
+@media screen and (max-width: 500px) {
+    .signup-card .links a {
+        font-size: 13px;
+    }
+}

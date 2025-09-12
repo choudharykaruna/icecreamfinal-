@@ -1,0 +1,41 @@
+.vendor-orders {
+    background-color: #fffbe6;
+    min-height: 100vh;
+    font-family: "Arial", sans-serif;
+}
+
+.header-bar {
+    background-color: #f4c103;
+    color: #333;
+}
+
+.custom-table thead th {
+    vertical-align: middle;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+@media (max-width: 575px) {
+    .header-bar h4 {
+        font-size: 1.1rem;
+    }
+
+    .custom-table th,
+    .custom-table td {
+        font-size: 0.7rem;
+        padding: 6px;
+    }
+
+    .btn {
+        font-size: 0.75rem;
+        padding: 6px 10px;
+    }
+
+    select.form-select {
+        font-size: 0.75rem;
+    }
+}

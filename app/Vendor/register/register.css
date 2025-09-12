@@ -1,0 +1,99 @@
+/* Base page styles */
+body {
+    background-color: #faf7e6;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Registration form container */
+.vendor-form {
+    background-color: #ede8d6;
+    padding: 30px 40px;
+    max-width: 420px;
+    margin: 80px auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Heading */
+.vendor-form h2 {
+    color: #5d4902;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+/* Input fields */
+.vendor-form input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #f1c40f;
+    border-radius: 25px;
+    background-color: #fffdee;
+    outline: none;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Submit button */
+.vendor-form button {
+    width: 100%;
+    padding: 12px;
+    background-color: #f1c40f;
+    border: none;
+    border-radius: 25px;
+    color: #5d4902;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.vendor-form button:hover {
+    background-color: #e0b90c;
+}
+
+/* Navigation links */
+.vendor-form .links {
+    margin-top: 20px;
+}
+
+.vendor-form .links a {
+    display: block;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: #007bff;
+    font-size: 14px;
+}
+
+.vendor-form .links a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE DESIGN */
+@media screen and (max-width: 500px) {
+    .vendor-form {
+        margin: 40px 20px;
+        padding: 25px 20px;
+    }
+
+    .vendor-form h2 {
+        font-size: 22px;
+    }
+
+    .vendor-form input {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+
+    .vendor-form button {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .vendor-form .links a {
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,40 @@
+.dashboard-container {
+    background-color: #fffdeb;
+    min-height: 100vh;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    padding: 60px;
+}
+
+.dashboard-container h2 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.dashboard-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: #fff2c7;
+    border-radius: 8px;
+    padding: 20px;
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.card h4 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.card p {
+    font-weight: bold;
+    font-size: 18px;
+    margin: 0;
+}
