@@ -4,17 +4,17 @@ import { useEffect, useState } from "react";
 import { Modal, Button, Form } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-const API_BASE = "http://localhost:5000/api"; // Update as needed
-const token = sessionStorage.getItem("admin_token");
+const API_BASE = "http://localhost:5000/api"; // change later to Render backend URL
 
 export default function DeliveryAgentPage() {
+  const [token, setToken] = useState(null);
+
   const [showModal, setShowModal] = useState(false);
   const [agents, setAgents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isEditMode, setIsEditMode] = useState(false);
   const [editingIndex, setEditingIndex] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const token = sessionStorage.getItem("admin_token");
 
   const [newAgent, setNewAgent] = useState({
     name: "",
@@ -24,14 +24,21 @@ export default function DeliveryAgentPage() {
     status: "Available",
   });
 
+  // ✅ SAFE: sessionStorage only in browser
+  useEffect(() => {
+    const storedToken = sessionStorage.getItem("admin_token");
+    setToken(storedToken);
+  }, []);
+
   // Fetch agents
   useEffect(() => {
+    if (!token) return;
+
     const fetchUsers = async () => {
       try {
         const res = await fetch(`${API_BASE}/agent/all`, {
           method: "GET",
           headers: {
-            "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
         });
@@ -50,9 +57,7 @@ export default function DeliveryAgentPage() {
       }
     };
 
-    if (token) {
-      fetchUsers();
-    }
+    fetchUsers();
   }, [token]);
 
   const handleChange = (e) => {
@@ -66,18 +71,12 @@ export default function DeliveryAgentPage() {
   const handleSave = async () => {
     try {
       const formData = new FormData();
-      for (const key in newAgent) {
-        formData.append(key, newAgent[key]);
-      }
+      Object.keys(newAgent).forEach((key) =>
+        formData.append(key, newAgent[key])
+      );
 
-      const url = isEditMode
-        ? `${API_BASE}/agent/profile` // Adjust if needed
-        : `${API_BASE}/agent/profile`;
-
-      const method = isEditMode ? "PUT" : "PUT";
-
-      const res = await fetch(url, {
-        method,
+      const res = await fetch(`${API_BASE}/agent/profile`, {
+        method: "PUT",
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -88,19 +87,18 @@ export default function DeliveryAgentPage() {
 
       if (res.ok) {
         if (isEditMode) {
-          const updatedAgents = [...agents];
-          updatedAgents[editingIndex] = data.user;
-          setAgents(updatedAgents);
+          const updated = [...agents];
+          updated[editingIndex] = data.user;
+          setAgents(updated);
         } else {
           setAgents([...agents, data.user]);
         }
-
         handleCloseModal();
       } else {
-        alert("Failed to save agent.");
+        alert("Failed to save agent");
       }
     } catch (err) {
-      console.error("Error saving agent:", err);
+      console.error("Save error:", err);
     }
   };
 
@@ -122,25 +120,23 @@ export default function DeliveryAgentPage() {
 
   const handleDelete = async (index) => {
     const agent = agents[index];
-    if (!agent._id) return alert("Cannot delete agent without ID.");
+    if (!agent?._id) return;
 
     try {
       const res = await fetch(`${API_BASE}/admin/users/${agent._id}`, {
         method: "DELETE",
         headers: {
-          "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
       });
 
       if (res.ok) {
-        const updated = agents.filter((_, i) => i !== index);
-        setAgents(updated);
+        setAgents(agents.filter((_, i) => i !== index));
       } else {
-        alert("Failed to delete agent.");
+        alert("Delete failed");
       }
     } catch (err) {
-      console.error("Error deleting agent:", err);
+      console.error("Delete error:", err);
     }
   };
 
@@ -158,18 +154,11 @@ export default function DeliveryAgentPage() {
   };
 
   return (
-    <div
-      style={{
-        backgroundColor: "#fefbeb",
-        minHeight: "100vh",
-        padding: "2rem",
-      }}
-    >
+    <div style={{ background: "#fefbeb", minHeight: "100vh", padding: "2rem" }}>
       <h4 className="fw-bold mb-4">Delivery Agent Management</h4>
 
-      <div className="d-flex justify-content-between align-items-center mb-3">
+      <div className="d-flex mb-3">
         <input
-          type="text"
           className="form-control w-50"
           placeholder="Search agents..."
           value={searchQuery}
@@ -177,166 +166,98 @@ export default function DeliveryAgentPage() {
         />
         <button
           className="btn btn-success ms-2"
-          onClick={() => {
-            setIsEditMode(false);
-            setShowModal(true);
-            setNewAgent({
-              name: "",
-              phone: "",
-              vehicle: "",
-              profilePic: null,
-              status: "Available",
-            });
-          }}
+          onClick={() => setShowModal(true)}
         >
           Add Agent
         </button>
       </div>
 
-      <div className="table-responsive">
-        <table className="table table-bordered align-middle">
-          <thead className="bg-warning">
-            <tr>
-              <th>Image</th>
-              <th>Name</th>
-              <th>Phone</th>
-              <th>Status</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              <tr>
-                <td colSpan="5" className="text-center">
-                  Loading...
-                </td>
-              </tr>
-            ) : agents.length > 0 ? (
-                agents
-  .filter((agent) =>
-    agent.name?.toLowerCase().includes(searchQuery.toLowerCase())
-  )
-                  .map((agent, idx) => (
-                <tr key={idx}>
-                  <td>
-                    {agent.profilePic ? (
-                      <img
-                        src={`http://localhost:5000${agent.profilePic}`}
-                        alt="Agent"
-                        width="40"
-                        height="40"
-                        className="rounded-circle"
-                      />
-                    ) : (
-                      <div
-                        className="bg-danger text-white rounded-circle d-inline-block text-center"
-                        style={{ width: 40, height: 40, lineHeight: "40px" }}
-                      >
-                        {agent.name?.slice(0, 2).toUpperCase()}
-                      </div>
-                    )}
-                  </td>
-                  <td>{agent.name}</td>
-                  <td>{agent.mobile}</td>
-                  <td
-                    className={
-                      agent.isAvailable ? "text-success" : "text-danger"
-                    }
-                  >
-                    {agent.isAvailable ? "available" : "not available"}
-                  </td>
+      <table className="table table-bordered">
+        <thead className="bg-warning">
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {loading ? (
+            <tr><td colSpan="5">Loading...</td></tr>
+          ) : agents.length ? (
+            agents
+              .filter(a =>
+                a.name?.toLowerCase().includes(searchQuery.toLowerCase())
+              )
+              .map((a, i) => (
+                <tr key={i}>
+                  <td>{a.name?.slice(0, 2).toUpperCase()}</td>
+                  <td>{a.name}</td>
+                  <td>{a.mobile}</td>
+                  <td>{a.isAvailable ? "Available" : "Unavailable"}</td>
                   <td>
                     <button
                       className="btn btn-danger btn-sm me-2"
-                      onClick={() => handleDelete(idx)}
+                      onClick={() => handleDelete(i)}
                     >
                       Delete
                     </button>
                     <button
                       className="btn btn-success btn-sm"
-                      onClick={() => handleEdit(idx)}
+                      onClick={() => handleEdit(i)}
                     >
                       Edit
                     </button>
                   </td>
                 </tr>
               ))
-            ) : (
-              <tr>
-                <td colSpan="5" className="text-center text-muted">
-                  Data not found
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+          ) : (
+            <tr><td colSpan="5">No data</td></tr>
+          )}
+        </tbody>
+      </table>
 
-      {console.log(newAgent, "hhhhh")}
-
-      {/* Modal */}
       <Modal show={showModal} onHide={handleCloseModal} centered>
         <Modal.Header closeButton>
           <Modal.Title>
-            {isEditMode ? "Edit Delivery Agent" : "Add Delivery Agent"}
+            {isEditMode ? "Edit Agent" : "Add Agent"}
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form>
-            <Form.Group className="mb-2">
-              <Form.Label>Name</Form.Label>
-              <Form.Control
-                type="text"
-                name="name"
-                value={newAgent.name}
-                onChange={handleChange}
-              />
-            </Form.Group>
-            <Form.Group className="mb-2">
-              <Form.Label>Phone</Form.Label>
-              <Form.Control
-                type="text"
-                name="phone"
-                value={newAgent.phone}
-                onChange={handleChange}
-              />
-            </Form.Group>
-            <Form.Group className="mb-2">
-              <Form.Label>Vehicle Type</Form.Label>
-              <Form.Control
-                type="text"
-                name="vehicle"
-                value={newAgent.vehicle}
-                onChange={handleChange}
-              />
-            </Form.Group>
-            <Form.Group className="mb-2">
-              <Form.Label>Photo</Form.Label>
-              <Form.Control
-                type="file"
-                name="profilePic"
-                accept="image/*"
-                onChange={handleChange}
-              />
-            </Form.Group>
-            <Form.Group className="mb-2">
-              <Form.Label>Status</Form.Label>
-              <Form.Select
-                name="status"
-                value={newAgent.status}
-                onChange={handleChange}
-              >
-                <option value="Available">Available</option>
-                <option value="Unavailable">Unavailable</option>
-              </Form.Select>
-            </Form.Group>
+            <Form.Control
+              className="mb-2"
+              name="name"
+              placeholder="Name"
+              value={newAgent.name}
+              onChange={handleChange}
+            />
+            <Form.Control
+              className="mb-2"
+              name="phone"
+              placeholder="Phone"
+              value={newAgent.phone}
+              onChange={handleChange}
+            />
+            <Form.Control
+              className="mb-2"
+              name="vehicle"
+              placeholder="Vehicle"
+              value={newAgent.vehicle}
+              onChange={handleChange}
+            />
+            <Form.Control
+              className="mb-2"
+              type="file"
+              name="profilePic"
+              onChange={handleChange}
+            />
           </Form>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={handleCloseModal}>
-            Cancel
-          </Button>
-          <Button variant="primary" onClick={handleSave}>
+          <Button onClick={handleCloseModal}>Cancel</Button>
+          <Button onClick={handleSave}>
             {isEditMode ? "Update" : "Save"}
           </Button>
         </Modal.Footer>
