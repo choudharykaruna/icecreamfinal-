@@ -10,7 +10,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-import "./VendorDashboard.css";
+import "./vendordashboard.css";
 
 // const dummyChartData = [
 //   { month: "Jan", earnings: 1000, orders: 5 },
