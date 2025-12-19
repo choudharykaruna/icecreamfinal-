@@ -2,29 +2,38 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
-const API_BASE = "http://localhost:5000/api"; // Replace with your real API base URL
+const API_BASE = "http://localhost:5000/api"; // change after deploy
 
 export default function AdminUsersPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-    const token = sessionStorage.getItem("admin_token");
-   // console.log(token, 'token');
+  const [token, setToken] = useState(null);
+
+  // ✅ SAFE: get token only on client
   useEffect(() => {
-    const fetchUsers = async () => {   
+    const storedToken = sessionStorage.getItem("admin_token");
+    setToken(storedToken);
+  }, []);
+
+  // ✅ Fetch users only when token exists
+  useEffect(() => {
+    if (!token) return;
+
+    const fetchUsers = async () => {
       try {
-    const res = await fetch(`${API_BASE}/admin/users`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`, // ✅ correct placement
-      },
-    });
-          const data = await res.json();
-          console.log(data, 'data')
+        const res = await fetch(`${API_BASE}/admin/users`, {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        const data = await res.json();
+
         if (res.ok) {
-          // Assume data.users is an array
           const formatted = data.users.map((user) => ({
             name: user.name,
             email: user.email,
@@ -32,14 +41,12 @@ export default function AdminUsersPage() {
             status: user.isActive ? "Active" : "Inactive",
             joined: new Date(user.createdAt).toLocaleDateString(),
           }));
-            
-       //     console.log(formatted, 'formated');
           setUsers(formatted);
         } else {
           setError(data.message || "Failed to fetch users.");
         }
       } catch (err) {
-        console.error("Error fetching users:", err);
+        console.error("Fetch error:", err);
         setError("Server error. Try again later.");
       } finally {
         setLoading(false);
@@ -47,7 +54,7 @@ export default function AdminUsersPage() {
     };
 
     fetchUsers();
-  }, []);
+  }, [token]);
 
   const filteredUsers = users.filter(
     (user) =>
@@ -56,28 +63,29 @@ export default function AdminUsersPage() {
   );
 
   const exportToCSV = () => {
-    const csvData =
+    const csv =
       "Name,Email,Role,Status,Joined\n" +
       filteredUsers
-        .map((u) => `${u.name},${u.email},${u.role},${u.status},${u.joined}`)
+        .map(
+          (u) => `${u.name},${u.email},${u.role},${u.status},${u.joined}`
+        )
         .join("\n");
 
-    const blob = new Blob([csvData], { type: "text/csv" });
+    const blob = new Blob([csv], { type: "text/csv" });
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
     a.download = "users.csv";
     a.click();
     window.URL.revokeObjectURL(url);
-    };
-    
-    console.log(users, 'users');
+  };
 
   return (
     <div
       className="users-page"
       style={{ backgroundColor: "#fffadbff", minHeight: "100vh" }}
     >
+      {/* Header */}
       <div className="bg-warning d-flex justify-content-between align-items-center px-4 py-2">
         <h6 className="m-0 fw-bold">All Users</h6>
         <Link
@@ -147,6 +155,7 @@ export default function AdminUsersPage() {
           </div>
         )}
 
+        {/* ✅ PAGINATION SECTION (RESTORED) */}
         <div className="d-flex justify-content-center align-items-center gap-2 mt-3">
           <button className="btn btn-dark btn-sm" disabled>
             Previous
