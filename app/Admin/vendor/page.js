@@ -3,17 +3,27 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
-const API_BASE = "http://localhost:5000/api"; // change as needed
+const API_BASE = "http://localhost:5000/api"; // change after backend deploy
 
 export default function AdminVendorsPage() {
   const [vendors, setVendors] = useState([]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
-  const vendorsPerPage = 3;
-  const token = sessionStorage.getItem("admin_token");
+  const [token, setToken] = useState(null);
 
+  const vendorsPerPage = 3;
+
+  // ✅ SAFE: access sessionStorage only on client
   useEffect(() => {
+    const storedToken = sessionStorage.getItem("admin_token");
+    setToken(storedToken);
+  }, []);
+
+  // ✅ Fetch vendors only when token exists
+  useEffect(() => {
+    if (!token) return;
+
     const fetchVendors = async () => {
       try {
         const res = await fetch(`${API_BASE}/admin/vendors`, {
@@ -23,6 +33,7 @@ export default function AdminVendorsPage() {
             Authorization: `Bearer ${token}`,
           },
         });
+
         const data = await res.json();
 
         if (res.ok) {
@@ -38,7 +49,7 @@ export default function AdminVendorsPage() {
     };
 
     fetchVendors();
-  }, []);
+  }, [token]);
 
   const filteredVendors = vendors.filter(
     (vendor) =>
@@ -52,39 +63,36 @@ export default function AdminVendorsPage() {
     page * vendorsPerPage
   );
 
-  // ✅ CSV Export function with proper date format
+  // ✅ CSV Export
   const exportCSV = () => {
     const headers = ["Name", "Email", "Shop", "Status", "Joined"];
     const rows = filteredVendors.map((vendor) => {
-      const createdDate = new Date(vendor.createdAt);
-      const formattedDate = `${createdDate.getFullYear()}-${String(
-        createdDate.getMonth() + 1
-      ).padStart(2, "0")}-${String(createdDate.getDate()).padStart(
+      const d = new Date(vendor.createdAt);
+      const formattedDate = `${d.getFullYear()}-${String(
+        d.getMonth() + 1
+      ).padStart(2, "0")}-${String(d.getDate()).padStart(
         2,
         "0"
-      )} ${String(createdDate.getHours()).padStart(2, "0")}:${String(
-        createdDate.getMinutes()
-      ).padStart(2, "0")}:${String(createdDate.getSeconds()).padStart(2, "0")}`;
-
-      console.log(formattedDate);
+      )} ${String(d.getHours()).padStart(2, "0")}:${String(
+        d.getMinutes()
+      ).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`;
 
       return [
         vendor.name,
         vendor.email,
         vendor.shopName,
         vendor.isActive ? "Active" : "In-Active",
-        formattedDate, // ✅ fixed
+        formattedDate,
       ];
     });
 
-    let csvContent =
+    const csv =
       "data:text/csv;charset=utf-8," +
       [headers, ...rows].map((e) => e.join(",")).join("\n");
 
-    const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute("download", "vendors_list.csv");
+    link.href = encodeURI(csv);
+    link.download = "vendors_list.csv";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -139,19 +147,19 @@ export default function AdminVendorsPage() {
               </thead>
               <tbody>
                 {paginatedVendors.map((vendor, index) => {
-                  const createdDate = new Date(vendor.createdAt);
-                  const formattedDate = `${createdDate.getFullYear()}-${String(
-                    createdDate.getMonth() + 1
-                  ).padStart(2, "0")}-${String(createdDate.getDate()).padStart(
+                  const d = new Date(vendor.createdAt);
+                  const formattedDate = `${d.getFullYear()}-${String(
+                    d.getMonth() + 1
+                  ).padStart(2, "0")}-${String(d.getDate()).padStart(
                     2,
                     "0"
-                  )} ${String(createdDate.getHours()).padStart(
+                  )} ${String(d.getHours()).padStart(
                     2,
                     "0"
-                  )}:${String(createdDate.getMinutes()).padStart(
+                  )}:${String(d.getMinutes()).padStart(
                     2,
                     "0"
-                  )}:${String(createdDate.getSeconds()).padStart(2, "0")}`;
+                  )}:${String(d.getSeconds()).padStart(2, "0")}`;
 
                   return (
                     <tr key={index}>
@@ -166,6 +174,7 @@ export default function AdminVendorsPage() {
                     </tr>
                   );
                 })}
+
                 {paginatedVendors.length === 0 && (
                   <tr>
                     <td colSpan="6" className="text-center text-muted">
