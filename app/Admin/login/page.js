@@ -4,7 +4,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./login.css";
 import { useRouter } from "next/navigation";
 
-const API_BASE = "http://localhost:5000/api"; // adjust to match your backend
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE; ; // adjust to match your backend
 
 const AdminLogin = () => {
   const [email, setEmail] = useState("");
@@ -57,7 +57,7 @@ const AdminLogin = () => {
         if (res.ok) {
             alert("Login successful!");
             const tokenRes = await fetch(
-              "http://localhost:5000/api/auth/verify-2fa",
+              `${API_BASE}/auth/verify-2fa`,
               {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },

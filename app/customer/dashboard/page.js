@@ -14,7 +14,7 @@ useEffect(() => {
   const fetchDashboardData = async () => {
     try {
       setLoading(true);
-      const res = await fetch("http://localhost:5000/api/customer/dashboard", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/customer/dashboard`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",

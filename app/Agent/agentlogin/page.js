@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import "./AgentLogin.css";
-
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE; 
 export default function AgentLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -16,7 +16,7 @@ export default function AgentLogin() {
       setLoading(true);
       setMessage("");
 
-      const res = await fetch("http://localhost:5000/api/auth/login", {
+      const res = await fetch(`${API_BASE}/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

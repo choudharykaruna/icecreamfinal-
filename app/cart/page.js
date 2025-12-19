@@ -25,7 +25,7 @@ const KulfiCartPage = () => {
     isDefault: false,
   });
 
-  const API_BASE = "http://localhost:5000/api";
+  const API_BASE = process.env.NEXT_PUBLIC_API_BASE;
   const router = useRouter();
 
   // read token on client
@@ -499,7 +499,7 @@ const KulfiCartPage = () => {
                         src={
                           item?.productId?.imageUrl?.startsWith?.("http")
                             ? item.productId.imageUrl
-                            : `http://localhost:5000/api${
+                            : `${API_BASE}${
                                 item?.productId?.imageUrl || ""
                               }`
                         }

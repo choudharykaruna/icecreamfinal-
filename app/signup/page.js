@@ -22,7 +22,7 @@ const sendOtp = async () => {
 
         try {
             setLoading(true);
-            const res = await fetch("http://localhost:5000/api/auth/signup", {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/auth/signup`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -50,7 +50,7 @@ const sendOtp = async () => {
 
         try {
             setLoading(true);
-            const res = await fetch("http://localhost:5000/api/auth/verify-otp", {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/auth/verify-otp`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

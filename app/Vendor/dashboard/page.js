@@ -20,6 +20,7 @@ import "./vendordashboard.css";
 //   { month: "May", earnings: 1800, orders: 7 },
 //   { month: "Jun", earnings: 1200, orders: 6 },
 // ];
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE;
 
 export default function VendorDashboard() {
   const [product, setProduct] = useState({
@@ -76,7 +77,7 @@ export default function VendorDashboard() {
       if (!token) return alert("Please login");
 
       try {
-        const res = await fetch("http://localhost:5000/api/vendor/profile", {
+        const res = await fetch(`${API_BASE}/vendor/profile`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -109,7 +110,7 @@ export default function VendorDashboard() {
       try {
         const token = localStorage.getItem("vendorToken"); // 👈 store token in localStorage (or sessionStorage)
 
-        const res = await fetch("http://localhost:5000/api/vendor/chart-data", {
+        const res = await fetch(`${API_BASE}/vendor/chart-data`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
@@ -173,7 +174,7 @@ export default function VendorDashboard() {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/products/", {
+      const response = await fetch(`${API_BASE}/products/`, {
         method: "POST",
         headers: {
 
@@ -207,7 +208,7 @@ export default function VendorDashboard() {
         const token = localStorage.getItem("vendorToken");
         console.log(token, "token");
         const response = await fetch(
-          "http://localhost:5000/api/products/mine",
+          `${API_BASE}/products/mine`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("vendorToken")}`,
@@ -235,7 +236,7 @@ export default function VendorDashboard() {
     const fetchStats = async () => {
       try {
         const token = localStorage.getItem("vendorToken");
-        const res = await fetch("http://localhost:5000/api/vendor/stats", {
+        const res = await fetch(`${API_BASE}/vendor/stats`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -717,7 +718,7 @@ export default function VendorDashboard() {
                   onClick={async () => {
                     const token = localStorage.getItem("vendorToken");
                     const res = await fetch(
-                      `http://localhost:5000/api/products/${selectedProduct._id}`,
+                      `${API_BASE}/products/${selectedProduct._id}`,
                       {
                         method: "PUT",
                         headers: {
@@ -786,7 +787,7 @@ export default function VendorDashboard() {
                   onClick={async () => {
                     const token = localStorage.getItem("vendorToken");
                     const res = await fetch(
-                      `http://localhost:5000/api/products/${selectedProduct._id}`,
+                      `${API_BASE}/products/${selectedProduct._id}`,
                       {
                         method: "DELETE",
                         headers: { Authorization: `Bearer ${token}` },

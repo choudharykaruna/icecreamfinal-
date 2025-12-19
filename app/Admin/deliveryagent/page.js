@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { Modal, Button, Form } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-const API_BASE = "http://localhost:5000/api"; // change later to Render backend URL
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE;
+ // change later to Render backend URL
 
 export default function DeliveryAgentPage() {
   const [token, setToken] = useState(null);

@@ -41,7 +41,7 @@ const AdminRegister = () => {
     const name = username;
 
     try {
-      const res = await fetch("http://localhost:5000/api/admin/signup", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/admin/signup`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

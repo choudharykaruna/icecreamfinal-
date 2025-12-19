@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
-const API_BASE = "http://localhost:5000/api"; // change after deploy
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE; // change after deploy
 
 export default function AdminUsersPage() {
   const [searchTerm, setSearchTerm] = useState("");

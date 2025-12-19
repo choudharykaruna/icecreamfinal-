@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./profile.css";
-
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE;
 const UpdateProfile = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -21,7 +21,7 @@ const UpdateProfile = () => {
       if (!token) return alert("Please login");
 
       try {
-        const res = await fetch("http://localhost:5000/api/vendor/profile", {
+        const res = await fetch(`${API_BASE}/vendor/profile`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -90,7 +90,7 @@ const UpdateProfile = () => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/vendor/profile",
+        `${API_BASE}/vendor/profile`,
         {
           method: "PUT",
           headers: {
@@ -143,7 +143,7 @@ const UpdateProfile = () => {
                 src={
                   profilePicUrl.startsWith("blob:")
                     ? profilePicUrl
-                    : `http://localhost:5000${profilePicUrl}`
+                    : `${API_BASE}${profilePicUrl}`
                 }
                 alt="Profile"
                 className="rounded-circle"

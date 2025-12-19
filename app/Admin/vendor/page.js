@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
-const API_BASE = "http://localhost:5000/api"; // change after backend deploy
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE; // change after backend deploy
 
 export default function AdminVendorsPage() {
   const [vendors, setVendors] = useState([]);

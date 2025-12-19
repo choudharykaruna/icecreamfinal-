@@ -25,7 +25,7 @@ export default function VendorRegister() {
 
         try {
 
-            const response = await fetch("http://localhost:5000/api/auth/signup", {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/auth/signup`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

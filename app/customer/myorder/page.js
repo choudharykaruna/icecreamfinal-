@@ -17,7 +17,7 @@ const MyOrders = () => {
           setError("");
 
           // 👉 Replace with your actual API endpoint
-          const res = await fetch("http://localhost:5000/api/orders", {
+          const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/orders`, {
             method: "GET",
             headers: {
               "Content-Type": "application/json",

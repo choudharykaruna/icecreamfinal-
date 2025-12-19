@@ -12,7 +12,7 @@ export default function LoginPage() {
    const sendOtp = async () => {
         if (!mobile) return alert("Enter mobile number");
         try {
-            const response = await fetch("http://localhost:5000/api/auth/login", {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/auth/login`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -36,7 +36,7 @@ export default function LoginPage() {
  const verifyOtp = async () => {
         if (!otp) return alert("Enter OTP");
         try {
-            const response = await fetch("http://localhost:5000/api/auth/verify-otp", {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/auth/verify-otp`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -51,7 +51,7 @@ export default function LoginPage() {
                 // Optional: Store user/token in localStorage or cookies
                 // localStorage.setItem("token", data.accessToken);
                 // localStorage.setItem("user", JSON.stringify(data.user));
-const tokenRes = await fetch("http://localhost:5000/api/auth/verify-2fa", {
+const tokenRes = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/auth/verify-2fa`, {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ mobile, otp }), // or any required data

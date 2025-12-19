@@ -43,7 +43,7 @@ export default function AgentSignup() {
       setLoading(true);
       setMessage("");
 
-      const res = await fetch("http://localhost:5000/api/agent/signup", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/agent/signup`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -78,7 +78,7 @@ export default function AgentSignup() {
       const email = formData.email;
       console.log(email);
 
-      const res = await fetch("http://localhost:5000/api/auth/verify-otp", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/auth/verify-otp`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -16,7 +16,7 @@ const VendorLogin = () => {
         e.preventDefault();
 
         try {
-            const response = await fetch('http://localhost:5000/api/auth/login', {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/auth/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password }),
@@ -42,7 +42,7 @@ const handleOtpVerify = async (e) => {
     e.preventDefault();
 
     try {
-        const response = await fetch('http://localhost:5000/api/auth/verify-otp', {
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/auth/verify-otp`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, otp }),
@@ -54,7 +54,7 @@ const handleOtpVerify = async (e) => {
             alert('OTP verified successfully!');
 
             // 🔁 Trigger token API here (optional: pass email or userId)
-            const tokenRes = await fetch('http://localhost:5000/api/auth/verify-2fa', {
+            const tokenRes = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/auth/verify-2fa`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, otp }), // or any required data

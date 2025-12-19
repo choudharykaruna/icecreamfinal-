@@ -39,7 +39,7 @@ const VendorOrders = () => {
 
   const fetchOrders = async () => {
     try {
-      const url = new URL("http://localhost:5000/api/vendor/orders");
+      const url = new URL(`${process.env.NEXT_PUBLIC_API_BASE}/vendor/orders`);
       const dateRange = calculateDateRange(dateFilter);
 
       if (dateRange) {

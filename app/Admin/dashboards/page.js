@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE; 
 export default function AdminDashboard() {
   const [stats, setStats] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -21,7 +21,7 @@ export default function AdminDashboard() {
           return;
         }
 
-        const res = await fetch("http://localhost:5000/api/auth/admin-data", {
+        const res = await fetch(`${API_BASE}/auth/admin-data`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
