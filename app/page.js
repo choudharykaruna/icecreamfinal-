@@ -36,7 +36,7 @@ export default function Home() {
     e.preventDefault();
 
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/contact-us/`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/contact-us`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
